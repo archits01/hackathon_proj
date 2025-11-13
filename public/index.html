@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biotech Lab Sample Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Biotech Lab Sample Tracker</h1>
+        
+        <div id="authSection" class="section">
+            <h2>Login / Register</h2>
+            <div class="auth-tabs">
+                <button id="loginTab" class="tab active" onclick="showLogin()">Login</button>
+                <button id="registerTab" class="tab" onclick="showRegister()">Register</button>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-row">
+                    <input type="text" id="loginUsername" placeholder="Username" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+            
+            <form id="registerForm" style="display: none;">
+                <div class="form-row">
+                    <input type="text" id="registerUsername" placeholder="Username" required>
+                    <input type="email" id="registerEmail" placeholder="Email" required>
+                </div>
+                <div class="form-row">
+                    <input type="password" id="registerPassword" placeholder="Password" required>
+                    <select id="registerRole">
+                        <option value="researcher">Researcher</option>
+                        <option value="tech">Lab Tech</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+
+        <div id="userInfo" class="section" style="display: none;">
+            <h2>Welcome, <span id="username"></span> (<span id="userRole"></span>)</h2>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+        <div id="mainContent" style="display: none;">
+        <div class="section">
+            <h2>Add New Sample</h2>
+            <form id="sampleForm">
+                <div class="form-row">
+                    <input type="text" id="sampleId" placeholder="Sample ID" required>
+                    <input type="text" id="patientId" placeholder="Patient ID" required>
+                </div>
+                <div class="form-row">
+                    <input type="text" id="experimentId" placeholder="Experiment ID" required>
+                    <select id="sampleType" required>
+                        <option value="">Select Sample Type</option>
+                        <option value="blood">Blood</option>
+                        <option value="tissue">Tissue</option>
+                        <option value="dna">DNA</option>
+                        <option value="urine">Urine</option>
+                        <option value="saliva">Saliva</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <input type="date" id="collectionDate" required>
+                    <input type="text" id="storageLocation" placeholder="Storage Location" required>
+                </div>
+                <div class="form-row">
+                    <input type="text" id="temperature" placeholder="Temperature (e.g., -80°C)" required>
+                    <input type="text" id="volume" placeholder="Volume (optional)">
+                </div>
+                <div class="form-row">
+                    <button type="submit">Add Sample</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="section">
+            <h2>Search Samples</h2>
+            <div class="search-form">
+                <input type="text" id="searchPatient" placeholder="Patient ID">
+                <input type="text" id="searchExperiment" placeholder="Experiment ID">
+                <select id="searchType">
+                    <option value="">Select Sample Type</option>
+                    <option value="blood">Blood</option>
+                    <option value="tissue">Tissue</option>
+                    <option value="dna">DNA</option>
+                    <option value="urine">Urine</option>
+                    <option value="saliva">Saliva</option>
+                </select>
+                <button onclick="searchSamples()">Search</button>
+                <button onclick="loadAllSamples()">Show All</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Sample Inventory</h2>
+            <div id="samplesTable">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sample ID</th>
+                            <th>Patient ID</th>
+                            <th>Experiment ID</th>
+                            <th>Type</th>
+                            <th>Collection Date</th>
+                            <th>Storage Location</th>
+                            <th>Status</th>
+                            <th>Created By</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="samplesBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
